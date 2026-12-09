@@ -1,27 +1,36 @@
 # MemoryMap — Map Your Memories
 
-**Course:** Mobile Application Development (Assignment 1)
-**Group:** Group C
-**Members:** Umaima Pirzada – B24S0557CS001, Maham Bhatti – B24S0993CS027
+Group C · Umaima Pirzada (B24S0557CS001), Maham Bhatti (B24S0993CS027)
+Course: Mobile Application Development · Assignment 2 (User Interface and Navigation)
 
-## Description
-MemoryMap lets users pin personal memories to places they have visited: add a short story (and optionally a photo), save the location on a map, and browse memories by place or by date. All data is stored locally on the device; no account is required.
+Flutter app front end built with **dummy data only** (no database, GPS or real map yet; those are Assignment 3).
 
-## Planned features
-**Must:** add / view / edit / delete a memory; set location by GPS or by tapping the map; timeline list; memory detail; map with pins; browse by place; search by keyword and filter by date range.
-**Should:** attach a photo from the gallery; sort newest/oldest; light/dark theme.
-**Could:** cloud backup, export a memory as an image, PIN lock, user accounts.
+## Run
+```
+flutter pub get
+flutter run
+```
+Requires Flutter (stable) and an Android emulator or phone.
 
-## Tech stack
-Flutter (Dart) · SQLite via `sqflite` · `flutter_map` + `latlong2` · `geolocator` · `image_picker` · Android Studio / VS Code · Git & GitHub.
-Approach: cross-platform (demonstrated on Android).
+## Screens built (7)
+| # | Screen | File |
+|---|--------|------|
+| 1 | Timeline (start screen, list) | `lib/screens/timeline_screen.dart` |
+| 2 | Map (placeholder map, pins, preview) | `lib/screens/map_screen.dart` |
+| 3 | Places (grouped by place) | `lib/screens/places_screen.dart` |
+| 4 | Add / Edit Memory (form) | `lib/screens/add_edit_screen.dart` |
+| 5 | Memory Detail | `lib/screens/detail_screen.dart` |
+| 6 | Search / Filter | `lib/screens/search_screen.dart` |
+| 7 | Settings | `lib/screens/settings_screen.dart` |
 
-## Setup
-1. Install Flutter and Android Studio, then run `flutter doctor`.
-2. `git clone <repo-url> && cd memorymap`
-3. `flutter pub get`
-4. Start an emulator or connect a phone, then `flutter run`.
+## Navigation
+Bottom tabs (Timeline, Map, Places, Settings) in `home_shell.dart`; all other screens are pushed on top. Routes are defined in `lib/routes.dart`.
 
-## Folders
-- `docs/` – report, wireframes, diagrams
-- `lib/` – app source
+## Reusable widgets (`lib/widgets/`)
+`MemoryCard`, `PrimaryButton`, `AppInputField`, `MemoryAppBar`, `EmptyState`, `PhotoPlaceholder`, `MiniMap`/`FakeMapPainter`, `ResponsiveBody`.
+
+## Theme
+All colours, spacing and text styles are in `lib/theme/app_theme.dart` (Assignment 1 style guide).
+
+## Git workflow
+Feature branches, small commits, pull request reviewed by the other member, e.g. `feature/theme-and-widgets`, `feature/timeline-search`, `feature/add-edit-detail`, `feature/map-places-settings`.
