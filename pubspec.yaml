@@ -1,5 +1,5 @@
 name: memorymap
-description: MemoryMap - Map Your Memories (Assignment 2: UI and navigation with dummy data)
+description: "MemoryMap - Map Your Memories (Assignment 3: local database, CRUD, search and location)"
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -9,6 +9,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  sqflite: any        # local SQLite database
+  path: any           # builds the database file path
+  geolocator: any     # device GPS (the one integration)
+  flutter_map: any    # map display (OpenStreetMap tiles, no API key)
+  latlong2: any       # latitude/longitude type used by flutter_map
 
 dev_dependencies:
   flutter_test:

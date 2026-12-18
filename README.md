@@ -1,36 +1,32 @@
 # MemoryMap — Map Your Memories
 
 Group C · Umaima Pirzada (B24S0557CS001), Maham Bhatti (B24S0993CS027)
-Course: Mobile Application Development · Assignment 2 (User Interface and Navigation)
+Course: Mobile Application Development · Assignment 3 (Data and Functionality)
 
-Flutter app front end built with **dummy data only** (no database, GPS or real map yet; those are Assignment 3).
+Pin personal memories (story, date, place) to a location on a map and browse them by date or place.
+All data is stored locally in SQLite and survives restarting the app.
 
-## Run
-```
-flutter pub get
-flutter run
-```
-Requires Flutter (stable) and an Android emulator or phone.
+## Features
+- Create, view, edit and delete memories (delete asks for confirmation)
+- Form validation with clear error messages (title, story, place, date, location)
+- Search by keyword (title, story, place), filter by date range and place, sort newest/oldest
+- Location (the one integration): use device GPS or tap a point on the map
+- Map with a pin for every memory, Places view grouped by place
+- Handles denied permission, GPS off, timeout and no internet (map tiles) without crashing
 
-## Screens built (7)
-| # | Screen | File |
-|---|--------|------|
-| 1 | Timeline (start screen, list) | `lib/screens/timeline_screen.dart` |
-| 2 | Map (placeholder map, pins, preview) | `lib/screens/map_screen.dart` |
-| 3 | Places (grouped by place) | `lib/screens/places_screen.dart` |
-| 4 | Add / Edit Memory (form) | `lib/screens/add_edit_screen.dart` |
-| 5 | Memory Detail | `lib/screens/detail_screen.dart` |
-| 6 | Search / Filter | `lib/screens/search_screen.dart` |
-| 7 | Settings | `lib/screens/settings_screen.dart` |
+## Tech stack
+Flutter (Dart) · sqflite (SQLite) · geolocator (GPS) · flutter_map + OpenStreetMap tiles · latlong2
 
-## Navigation
-Bottom tabs (Timeline, Map, Places, Settings) in `home_shell.dart`; all other screens are pushed on top. Routes are defined in `lib/routes.dart`.
+## Database schema
+Table `memories`: `id` INTEGER PK AUTOINCREMENT · `title` TEXT · `story` TEXT · `place` TEXT · `date` TEXT (yyyy-MM-dd) · `latitude` REAL · `longitude` REAL
 
-## Reusable widgets (`lib/widgets/`)
-`MemoryCard`, `PrimaryButton`, `AppInputField`, `MemoryAppBar`, `EmptyState`, `PhotoPlaceholder`, `MiniMap`/`FakeMapPainter`, `ResponsiveBody`.
+## Code structure
+- `lib/models` data model · `lib/data` database layer and store · `lib/services` location service
+- `lib/screens` 8 screens · `lib/widgets` shared widgets · `lib/theme` central theme
 
-## Theme
-All colours, spacing and text styles are in `lib/theme/app_theme.dart` (Assignment 1 style guide).
-
-## Git workflow
-Feature branches, small commits, pull request reviewed by the other member, e.g. `feature/theme-and-widgets`, `feature/timeline-search`, `feature/add-edit-detail`, `feature/map-places-settings`.
+## Setup
+1. Install Flutter and an Android emulator or phone.
+2. `flutter pub get`
+3. Android permissions are in `android/app/src/main/AndroidManifest.xml` (INTERNET, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION).
+4. `flutter run`
+5. Emulator GPS: ⋯ (Extended controls) → Location → set a point → Send.
